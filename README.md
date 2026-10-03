@@ -13,4 +13,4 @@ A list of downloadable mods can be found at [our website](https://wishgranter.de
 
 ## Mod Creation
 
-Documentation is avalible on [our website](https://wishgranter.dev/docs) or [it's source code](/website/docs/)
+Documentation is available on [our website](https://wishgranter.dev/docs) or [it's source code](/website/docs/)

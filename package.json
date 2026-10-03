@@ -12,7 +12,7 @@
     ],
     "homepage": "https://wishgranter.dev",
     "bugs": {
-        "url": "https://github.com/Hederarch/HDC-Modloader/issues",
+        "url": "https://github.com/Sleeper-Society/HDC-Wishgranter/issues",
         "email": "claire@flechette.net"
     },
     "license": "CC-BY-SA-4.0",
@@ -29,7 +29,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+ssh://git@github.com/Hederarch/HDC-Modloader.git"
+        "url": "git+ssh://git@github.com/Sleeper-Society/HDC-Wishgranter.git"
     },
     "files": [
         "tsconfig.json",
@@ -45,7 +45,7 @@
     "scripts": {
         "prepare": "husky && cd node_modules/electron && node install.js",
         "postlint": "npm run pretty",
-        "lint": "eslint --cache --fix && stylelint *.css --fix",
+        "lint": "eslint --fix ./src && stylelint *.css --fix",
         "pretest": "npm run build",
         "test": "NODE_OPTIONS=--enable-source-maps mocha",
         "\n========== Building ==========": "",
