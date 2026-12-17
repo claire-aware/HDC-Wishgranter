@@ -1,5 +1,5 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry, isKeyOf } from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry, isKeyOf } from "./manifest.ts";
 import { array, key, records, value } from "./template.ts";
 import { isDongle, isFleetUpgrade, isStartingUpgrade } from "./upgrades.ts";
 

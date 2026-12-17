@@ -1,7 +1,7 @@
 import {
     getManifestEntry,
     type JsonProcessingManifestEntry,
-} from "../fileFactory.ts";
+} from "./manifest.ts";
 import { key, value } from "./template.ts";
 
 export const manifest: JsonProcessingManifestEntry<"tutorials"> =

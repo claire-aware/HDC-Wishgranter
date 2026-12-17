@@ -1,9 +1,5 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import {
-    getManifestEntry,
-    getReasonableDefault,
-    isKeyOf,
-} from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry, getReasonableDefault, isKeyOf } from "./manifest.ts";
 import { array, key, optional, record, value } from "./template.ts";
 import type { AnimationFrame, Data } from "./data.ts";
 

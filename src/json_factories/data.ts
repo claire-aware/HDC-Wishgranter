@@ -1,5 +1,6 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry } from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry } from "./manifest.ts";
+
 import { array, default_value, key, validator, value } from "./template.ts";
 
 export const manifest: JsonProcessingManifestEntry<"data"> = getManifestEntry(
@@ -65,7 +66,7 @@ interface DataProperties {
 }
 interface DataResources {
     /**
-     * Array of all files accesable by the renderer or sound manager. Likely a expanded version of `usedResources`
+     * Array of all files accessible by the renderer or sound manager. Likely a expanded version of `usedResources`
      */
     resources: Resource[];
 }

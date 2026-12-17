@@ -1,7 +1,6 @@
-import type { LoadSequenceElement } from "../mod_menu/loadingBar.ts";
 import type { RuntimeScene } from "../gdjs.js";
-import type { JsonManifest } from "../fileFactory.ts";
-import { json_manifest } from "../fileFactory.ts";
+import type { JsonManifest } from "../json_factories/manifest.ts";
+import { json_manifest } from "../json_factories/manifest.ts";
 
 export class Mod {
     enabled = true;
@@ -39,68 +38,6 @@ export class Mod {
                     ),
                 ));
     }
-    async load(
-        ...files_to_load: string[]
-    ): Promise<Iterable<LoadSequenceElement>> {
-        if (files_to_load.length <= 0) {
-            files_to_load = (
-                await window.wishgranter.getAllFilesToLoadFromMod(
-                    this.mod_directory_path,
-                )
-            ).filter((file_to_load) => !this.file_map.has(file_to_load));
-        }
-        return files_to_load
-            .map((file_to_load) => {
-                return {
-                    status_text: `Loading ${file_to_load}`,
-                    function: async () => {
-                        this.file_map.set(
-                            file_to_load,
-                            await this.file_getter(file_to_load),
-                        );
-                    },
-                } as LoadSequenceElement;
-            })
-            .concat(this.getLoadingSequenceToCacheJsons());
-    }
-    private getLoadingSequenceToCacheJsons(): LoadSequenceElement[] {
-        return Object.getOwnPropertyNames(json_manifest).flatMap(
-            (output_json_name) =>
-                Object.getOwnPropertyNames(
-                    json_manifest[output_json_name as keyof JsonManifest]
-                        .sources,
-                )
-                    .filter(
-                        (source_name) =>
-                            source_name == "code0.js" ||
-                            this.file_map.has(source_name),
-                    )
-                    .flatMap((source_name) => [
-                        {
-                            status_text: `Validating ${source_name} for use as ${output_json_name} `,
-                            function: () => {
-                                this.valid &&=
-                                    json_manifest[
-                                        output_json_name as keyof JsonManifest
-                                    ].sources[
-                                        source_name as keyof JsonManifest
-                                    ]?.validator(
-                                        this.file_map.get(source_name) ?? "",
-                                    ) ?? true;
-                            },
-                        },
-                        {
-                            status_text: `Extracting ${output_json_name} from ${source_name}`,
-                            function: this.extractJson.bind(
-                                this,
-                                output_json_name as keyof JsonManifest,
-                                source_name as keyof JsonManifest,
-                            ),
-                        },
-                    ]),
-        );
-    }
-
     extractJson<
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
         OutputKey extends keyof JsonManifest,
@@ -159,4 +96,5 @@ export class Mod {
 
 export type Code0Adjuster = (
     adjustable: (runtime_scene: RuntimeScene) => void,
+    state: JsonManifest,
 ) => (runtime_scene: RuntimeScene) => void;

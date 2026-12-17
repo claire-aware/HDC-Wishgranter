@@ -1,5 +1,5 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry, isKeyOf } from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry, isKeyOf } from "./manifest.ts";
 import { key, optional, record, value } from "./template.ts";
 
 export const manifest: JsonProcessingManifestEntry<"encounters"> = {

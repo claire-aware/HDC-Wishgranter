@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 
 import assert from "node:assert";
-import { json_manifest } from "./fileFactory.ts";
+import { json_manifest } from "./manifest.ts";
 
 if (
     typeof json_manifest.card_animations.application?.data != "function" &&

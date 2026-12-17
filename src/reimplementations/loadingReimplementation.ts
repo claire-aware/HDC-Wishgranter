@@ -1,4 +1,4 @@
-import type { LoadSequenceElement } from "../mod_menu/loadingBar.ts";
+import type { LoadSequenceElement } from "../gdjs.js";
 
 (function (gdjs: { LoadingScreenRenderer?: unknown }) {
     class LoadingReimplementiation {

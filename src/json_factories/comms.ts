@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry } from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry } from "./manifest.ts";
 import { key, value } from "./template.ts";
 
 export const manifest: JsonProcessingManifestEntry<"comms"> = getManifestEntry(

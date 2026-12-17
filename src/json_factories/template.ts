@@ -1,3 +1,5 @@
+import type { JsonManifest } from "./manifest.ts";
+
 export const optional = Symbol("optional");
 export const array = Symbol("array");
 export const value = Symbol("value");
@@ -7,24 +9,28 @@ export const record = Symbol("record");
 export const key = Symbol("key");
 export const validator = Symbol("validator");
 
+type JsonProcessingTemplateKey =
+    | RegExp
+    | ((id: string, state: JsonManifest) => boolean);
+
 export type JsonProcessingTemplate =
     | {
-          [key]: RegExp | ((id: string) => boolean);
+          [key]: JsonProcessingTemplateKey;
           [value]: JsonProcessingTemplateWithoutDefaults;
       }
     | {
-          [key]: RegExp | ((id: string) => boolean);
+          [key]: JsonProcessingTemplateKey;
           [value]: JsonProcessingTemplateWithoutDefaults;
       }[]
     | ({
           [records]: {
-              [key]: RegExp | ((id: string) => boolean);
+              [key]: JsonProcessingTemplateKey;
               [value]: JsonProcessingTemplateWithoutDefaults;
           }[];
       } & { [key: string]: JsonProcessingTemplate })
     | ({
           [record]: {
-              [key]: RegExp | ((id: string) => boolean);
+              [key]: JsonProcessingTemplateKey;
               [value]: JsonProcessingTemplateWithoutDefaults;
           };
       } & { [key: string]: JsonProcessingTemplate })
@@ -32,29 +38,29 @@ export type JsonProcessingTemplate =
     | { [array]: JsonProcessingTemplateWithoutDefaults }
     | { [optional]: JsonProcessingTemplateWithoutDefaults }
     | {
-          [validator]: RegExp | ((id: string) => boolean);
+          [validator]: JsonProcessingTemplateKey;
           [default_value]: string | number;
       };
 
 export type JsonProcessingTemplateWithoutDefaults =
     | {
-          [key]: RegExp | ((id: string) => boolean);
+          [key]: JsonProcessingTemplateKey;
           [value]: JsonProcessingTemplateWithoutDefaults;
       }
     | {
-          [key]: RegExp | ((id: string) => boolean);
+          [key]: JsonProcessingTemplateKey;
           [value]: JsonProcessingTemplateWithoutDefaults;
       }[]
     | ((
           | {
                 [records]: {
-                    [key]: RegExp | ((id: string) => boolean);
+                    [key]: JsonProcessingTemplateKey;
                     [value]: JsonProcessingTemplateWithoutDefaults;
                 }[];
             }
           | {
                 [record]: {
-                    [key]: RegExp | ((id: string) => boolean);
+                    [key]: JsonProcessingTemplateKey;
                     [value]: JsonProcessingTemplateWithoutDefaults;
                 };
             }
@@ -62,8 +68,7 @@ export type JsonProcessingTemplateWithoutDefaults =
       ) & { [key: string]: JsonProcessingTemplateWithoutDefaults })
     | { [array]: JsonProcessingTemplateWithoutDefaults }
     | { [optional]: JsonProcessingTemplateWithoutDefaults }
-    | RegExp
-    | ((id: string) => boolean);
+    | JsonProcessingTemplateKey;
 
 export type JsonObjectFromTemplate<
     Template extends
@@ -72,26 +77,26 @@ export type JsonObjectFromTemplate<
 > =
     Template extends (
         {
-            [validator]: (id: string) => boolean;
+            [validator]: JsonProcessingTemplateKey;
             [default_value]: string | number;
         }
     ) ?
         Template[typeof default_value]
-    : Template extends (id: string) => boolean ? string | number
+    : Template extends JsonProcessingTemplateKey ? string | number
     : Template extends { [array]: JsonProcessingTemplateWithoutDefaults } ?
         JsonObjectFromTemplate<Template[typeof array]>[]
     : Template extends { [optional]: JsonProcessingTemplateWithoutDefaults } ?
         JsonObjectFromTemplate<Template[typeof optional]> | undefined
     : Template extends (
         {
-            [key]: (id: string) => boolean;
+            [key]: JsonProcessingTemplateKey;
             [value]: JsonProcessingTemplateWithoutDefaults;
         }
     ) ?
         Record<string, Template[typeof value]>
     : Template extends (
         {
-            [key]: (id: string) => boolean;
+            [key]: JsonProcessingTemplateKey;
             [value]: JsonProcessingTemplateWithoutDefaults;
         }[]
     ) ?
@@ -99,7 +104,7 @@ export type JsonObjectFromTemplate<
     : Template extends (
         {
             [record]: {
-                [key]: (id: string) => boolean;
+                [key]: JsonProcessingTemplateKey;
                 [value]: JsonProcessingTemplateWithoutDefaults;
             };
         }
@@ -113,7 +118,7 @@ export type JsonObjectFromTemplate<
     : Template extends (
         {
             [records]: {
-                [key]: (id: string) => boolean;
+                [key]: JsonProcessingTemplateKey;
                 [value]: JsonProcessingTemplateWithoutDefaults;
             }[];
         }

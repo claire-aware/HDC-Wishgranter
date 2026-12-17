@@ -5,7 +5,10 @@ import {
     commentEventList,
     simplifyEventList,
 } from "../codeReplacementHelpers.ts";
-import { getCachedJson, json_manifest } from "../fileFactory.ts";
+import {
+    json_manifest,
+    type JsonManifest,
+} from "../json_factories/manifest.ts";
 import type { ModMetadata } from "../json_factories/metadata.ts";
 
 export class WishgranterMod extends Mod {
@@ -14,10 +17,6 @@ export class WishgranterMod extends Mod {
         this.getCachedJson = (json_name) => {
             return json_manifest[json_name].reasonable_default;
         };
-        this.load = () =>
-            new Promise((resolve) => {
-                resolve([]);
-            });
     }
 
     getCode0Adjustments(): Promise<Code0Adjuster> {
@@ -58,10 +57,11 @@ console.error = (...msg: string[]) => {
 
 function code0Adjustments(
     adjustable: (scene: RuntimeScene) => void,
+    state: JsonManifest,
 ): (scene: RuntimeScene) => void {
     adjustable = simplifyEventList(adjustable);
     if (!window.remote_replace.app.isPackaged())
-        adjustable = commentEventList(adjustable, getCachedJson("data"));
+        adjustable = commentEventList(adjustable, state.data);
     return replaceVersionText(adjustable);
 }
 

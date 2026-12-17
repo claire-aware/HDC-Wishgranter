@@ -1,5 +1,5 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry, isKeyOf } from "../fileFactory.ts";
+import type { JsonManifest, JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry, isKeyOf } from "./manifest.ts";
 import { key, optional, record, value } from "./template.ts";
 import {
     isAllyAbilityComms,
@@ -66,9 +66,10 @@ export const manifest: JsonProcessingManifestEntry<"cards"> = {
             size: { [optional]: /1|2|3/ },
             dmg: /\d+/,
             faction: isKeyOf("factions"),
-            por_obj: (id: string) =>
+            por_obj: (id: string, state: JsonManifest) =>
                 isKeyOf("factions")(
                     (/(?<=^obj_(?:(?:unit)|(?:ab))_).+/.exec(id) ?? [""])[0],
+                    state,
                 ),
             por_back: /cp_.+/,
             por_angle: { [optional]: /\d+/ },

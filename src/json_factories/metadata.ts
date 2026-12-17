@@ -1,5 +1,6 @@
-import type { JsonProcessingManifestEntry } from "../fileFactory.ts";
-import { getManifestEntry } from "../fileFactory.ts";
+import type { JsonProcessingManifestEntry } from "./manifest.ts";
+import { getManifestEntry } from "./manifest.ts";
+
 import { default_value, optional, validator } from "./template.ts";
 
 export const manifest: JsonProcessingManifestEntry<"metadata"> =

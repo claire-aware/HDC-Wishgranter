@@ -1,9 +1,44 @@
-import type { Data } from "./wishgranter.jsons.js";
-import type { LoadSequenceElement } from "./mod_menu/loadingBar.ts";
 import type { Resource } from "./json_factories/data.ts";
+import type { StartupData } from "./preload.ts";
 
 declare global {
     var gdjs: gdjs;
+}
+
+export interface LoadSequenceElement<
+    CallParameters extends unknown[] = unknown[],
+> {
+    status_text: string;
+    function: (
+        ...args: CallParameters
+    ) => // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+        | void
+        | Iterable<LoadSequenceElement<CallParameters>>
+        | Promise<void>
+        | Promise<Iterable<LoadSequenceElement<CallParameters>>>;
+}
+
+export function LoadingSequenceToPromise<
+    CallParameters extends unknown[] = [hyperspace_path: PathLike],
+>(
+    load_sequence: Iterable<LoadSequenceElement<CallParameters>>,
+    ...args: CallParameters
+): Promise<void> {
+    return (
+        load_sequence[Symbol.iterator]() as IteratorObject<
+            LoadSequenceElement<CallParameters>
+        >
+    ).reduce(
+        (promise, element) =>
+            promise
+                .then(element.function.bind(null, ...args))
+                .then((result) => {
+                    if (Symbol.iterator in result)
+                        return LoadingSequenceToPromise(result, ...args);
+                }),
+
+        Promise.resolve(),
+    );
 }
 
 export interface gdjs {
@@ -85,7 +120,7 @@ export interface gdjs {
 }
 
 type RuntimeGameClass = new (
-    projectData: Data,
+    projectData: StartupData,
     something_else: unknown,
 ) => RuntimeGame;
 

@@ -50,7 +50,7 @@ export default defineConfig(
                         {
                             group: ["node:*", "fs", "fs/*", "path", "app"],
                             message:
-                                "Not a node enviroment, node modules are not allowed",
+                                "Not a node environment, node modules are not allowed",
                             allowTypeImports: true,
                         },
                     ],
@@ -92,7 +92,7 @@ export default defineConfig(
                         {
                             group: ["*", "!electron"],
                             message:
-                                "Not a normal node enviroment, imports other than electron are not allowed",
+                                "Not a normal node environment, imports other than electron are not allowed",
                             allowTypeImports: true,
                         },
                     ],

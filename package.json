@@ -41,13 +41,13 @@
         "dist/**/*.d.ts.map"
     ],
     "type": "module",
-    "main": "dist/node_env/index.js",
+    "main": "dist/node_env/electronEntrance.js",
     "scripts": {
         "prepare": "husky && cd node_modules/electron && node install.js",
         "postlint": "npm run pretty",
-        "lint": "eslint --fix ./src && stylelint *.css --fix",
+        "lint": "eslint --fix ./src",
         "pretest": "npm run build",
-        "test": "NODE_OPTIONS=--enable-source-maps mocha",
+        "test": "NODE_OPTIONS=--enable-source-maps mocha --recursive",
         "\n========== Building ==========": "",
         "prebuild": "npm run clean",
         "build": "tsc && tsc -p preload.tsconfig.json",
@@ -89,8 +89,6 @@
         "mocha": "^11.7.6",
         "prettier": "^3.8.1",
         "shx": "^0.4.0",
-        "stylelint": "^17.13.0",
-        "stylelint-config-standard": "^40.0.0",
         "typescript": "^6.0.2",
         "typescript-eslint": "^8.58.0"
     },
@@ -99,14 +97,13 @@
     },
     "lint-staged": {
         "*.ts": "eslint --cache --fix",
-        "*.css": "stylelint --fix",
         "*.{ts,js,css,md,html,json,yml}": "prettier --write"
     },
     "mocha": {
-        "spec": "./dist/**.test.js"
+        "spec": "dist/**.test.js"
     },
     "config": {
-        "forge": "./dist/forge.config.js"
+        "forge": "dist/forge.config.js"
     },
     "allowScripts": {
         "electron-winstaller@5.4.0": true

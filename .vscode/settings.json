@@ -1,3 +1,18 @@
 {
-    "cSpell.words": ["asar", "evts", "gdjs", "Jsons", "origine", "Wishgranter"]
+    "cSpell.words": [
+        "asar",
+        "evts",
+        "filesystemtools",
+        "fullscreenable",
+        "gdgame",
+        "gdjs",
+        "jsonmanager",
+        "Jsons",
+        "loadingscreen",
+        "origine",
+        "runtimegame",
+        "Screenable",
+        "Wishgranter"
+    ],
+    "js/ts.tsdk.path": "node_modules/typescript/lib"
 }
